@@ -9,6 +9,7 @@
 #include <WebServer.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
+#include "config.h"  // copy config.example.h to config.h and fill in your values
 
 
 // === Pins and configurations ===
@@ -54,11 +55,11 @@ PCF8591 pcf(0x48);
 WiFiClientSecure httpsClient;
 WiFiClient httpHostClient;
 WebServer httpServer(80);
-String dashboardUrl = "https://lesmoraes.grafana.net/public-dashboards/e4933e3c55714b679a5978b967fe1f29";
-String chatbotUrl = "https://notebooklm.google.com/notebook/4674b017-dcee-4ea8-82d2-3efdd1b10fd5";
-const char* ssid = "REPLACE_WITH_YOUR_WIFI_SSID";
-const char* password = "REPLACE_WITH_YOUR_PASSWORD";
-const char* apiGatewayHost = "91xrkdweb2.execute-api.sa-east-1.amazonaws.com";
+String dashboardUrl = DASHBOARD_URL;
+String chatbotUrl = CHATBOT_URL;
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* apiGatewayHost = API_GATEWAY_HOST;
 const int httpsPort = 443;
 
 
@@ -411,7 +412,7 @@ void saveMeasurementsHttp() {
   json += "}";
 
   client.println("POST /PROD/measurements HTTP/1.1");
-  client.println("Host: 91xrkdweb2.execute-api.sa-east-1.amazonaws.com");
+  client.println(String("Host: ") + apiGatewayHost);
   client.println("Content-Type: application/json");
   client.print("Content-Length: "); client.println(json.length());
   client.println("Connection: close");
@@ -544,7 +545,7 @@ void saveSetpointsHttp() {
   json += "}";
 
   client.println("POST /PROD/setpoints HTTP/1.1");
-  client.println("Host: 91xrkdweb2.execute-api.sa-east-1.amazonaws.com");
+  client.println(String("Host: ") + apiGatewayHost);
   client.println("Content-Type: application/json");
   client.print("Content-Length: "); client.println(json.length());
   client.println("Connection: close");

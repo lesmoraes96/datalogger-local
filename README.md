@@ -86,28 +86,25 @@ The embedded web server provides a virtual HMI at the device’s local IP (e.g. 
 
 ![Virtual HMI for controlled environment](docs/virtual_hmi_implementation.png)
 
-### 4.2 Configuration (example)
+### 4.2 Configuration
 
-Network, API, and Modbus settings may be centralized in a header. Example:
+Credentials and endpoints are **not stored in the repository**. Copy `config.example.h` to `config.h` (ignored by Git) and fill in your own values before compiling:
 
 ```cpp
-
-
 #define WIFI_SSID        "REPLACE_WITH_YOUR_SSID"
 #define WIFI_PASSWORD    "REPLACE_WITH_YOUR_PASSWORD"
-
-#define API_BASE_URL     "https://YOUR_API_GATEWAY_URL"
-#define API_AUTH_TOKEN   "REPLACE_WITH_YOUR_TOKEN"
-
-#define MODBUS_SERVER_IP   "REPLACE_WITH_YOUR_LOCAL_SERVER_IP"
-#define MODBUS_SERVER_PORT 502
+#define API_GATEWAY_HOST "REPLACE_WITH_YOUR_API_ID.execute-api.REGION.amazonaws.com"
+#define DASHBOARD_URL    "REPLACE_WITH_YOUR_DASHBOARD_URL"
+#define CHATBOT_URL      "REPLACE_WITH_YOUR_CHATBOT_URL"
 ```
+
+For the Modbus test client, set the ESP32 address with the `MODBUS_IP` environment variable (for example `MODBUS_IP=192.168.0.50 python modbus_client.py`).
 
 ### Typical workflow (Arduino IDE or PlatformIO)
 
 ```bash
 # 1. Open esp32_datalogger_firmware.ino
-# 2. Configure Wi-Fi, API URL/token, and pin mapping (or include config.h)
+# 2. Copy config.example.h to config.h and fill in Wi-Fi, API host, and URLs; check the pin mapping
 # 3. Compile
 # 4. Upload to ESP32
 # 5. Open Serial Monitor to verify connectivity and sensor readings
