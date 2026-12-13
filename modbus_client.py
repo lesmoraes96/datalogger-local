@@ -1,9 +1,11 @@
-from pymodbus.client import ModbusTcpClient
+import os
 import time
+
+from pymodbus.client import ModbusTcpClient
 
 
 # ESP32 IP address and Modbus TCP port
-MODBUS_IP = '192.168.15.22'
+MODBUS_IP = os.environ.get('MODBUS_IP', '192.168.0.100')  # set MODBUS_IP to your ESP32's address
 MODBUS_PORT = 502
 
 
